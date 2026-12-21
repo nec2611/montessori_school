@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 class Student{
     private String name;
     private int age;
@@ -20,18 +22,40 @@ class Student{
             this.age = age;
         }
     }
+    void printDetails(){
+        System.out.println("Name " + name + " age : " + age);
+    }
 }
 
 public class Main {
     public static void main(String[]args){
-        Student s1 = new Student("Anu", 3);
-        System.out.println("The girl name is " + s1.getName() + " and age is " + s1.getAge());
-        Student s2 = new Student("Ravi", 4);
-        System.out.println("The boy name is " + s2.getName() + " and his age is " + s2.getAge());
-        s1.setAge(4);
-        System.out.println("The girl name is " + s1.getName() + " and age is " + s1.getAge());
-        s1.setAge(-50);
-        System.out.println("The girl name is " + s1.getName() + " and age is " + s1.getAge());
+        Student[] students = new Student[3];
+        students[0] = new Student("Anu", 3);
+        students[1]= new Student("Ravi", 4);
+        students[2] = new Student("Kirthi", 3);
+        students[2].setAge(4);
+        for(int i=0; i < students.length; i++){
+            System.out.println(students[i].getName() + " age is " + students[i].getAge());
+        }
+        students[2].printDetails();
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter the name");
+        String name = sc.nextLine();
+        sc.close();
+
+        boolean found = false;
+        for(int i=0; i< students.length; i++){
+            if(students[i].getName().equalsIgnoreCase(name)){
+                System.out.println("Found " + name);
+                found = true;
+            }
+        }
+        if(!found){
+            System.out.println("not found " + name);
+        }
+
+        // if i initializa an  array for 4  counts in new Student[] array but give only 3 student details and i run the for loop for getting all the student details, 
+        // i will have null pointer exception as the data for student[3] is null
 
     }
     
